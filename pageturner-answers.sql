@@ -53,12 +53,12 @@ join genres
 on books.genre_id = genres.genre_id
 group by name;
 
--- Q12 ?
-select distinct count(stock_quantity)
+-- Q12 
+select distinct genre_id, sum(stock_quantity)
 from books
 group by genre_id;
 
--- Q13 ?
+-- Q13 
 select genre_id
 from books
 group by genre_id
@@ -124,37 +124,40 @@ where price > (select avg(price) from books);
 -- Q23 ?
 select title
 from books
-where not exists (select book_id from orders
-where books.book_id = order_items.book_id);
+where book_id not in (select book_id from order_items where book_id is not null);
 
 -- Q24 ?
 select concat(first_name, " ", last_name) as CustomerName
 from customers
-where customer_id not in (orders);
+where customer_id not in (select customer_id from orders);
 
 -- Q25 ?
-select title, max(count(review_id)) AS TotalReviews
+select title, count(review_id) AS TotalReviews
 from books
 join reviews
 on books.book_id = reviews.book_id
-group by title; 
+group by title
+limit 1; 
 
 -- TIER 5
 -- Q26 ?
-select title, count(quantity) as total_copies_sold
+select title, sum(quantity) as total_copies_sold
 from books
 left join order_items
 on books.book_id = order_items.book_id
-group by max(count(quantity)); 
+group by title
+limit 1; 
 
 -- Q27
-select genre, (quantity * unit_price) as  total_revenue
-from order_items
+select name, (quantity * unit_price) as  total_revenue
+from genres
 join books
-on order_items.book_id = books.book_id
-join genres
-on books.genre_id = genres.genre_id
+on genres.genre_id = books.genre_id
+join order_items
+on books.genre_id = order_items.genre_id
+group by name;
 -- Q28
+select concat(first_name, " ", last_name) as customer_name, sum(unit_price)
 
 -- Q29
 
