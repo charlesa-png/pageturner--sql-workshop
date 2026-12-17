@@ -157,7 +157,10 @@ join order_items
 on books.genre_id = order_items.genre_id
 group by name;
 -- Q28
-select concat(first_name, " ", last_name) as customer_name, sum(unit_price)
+select concat(first_name, " ", last_name) as customer_name, sum(unit_price) as amount_spent
+from customers
+join orders
+on customers.customer_id = orders.customer_id
 
 -- Q29
 
